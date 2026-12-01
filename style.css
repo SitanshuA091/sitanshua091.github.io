@@ -1371,6 +1371,25 @@ footer {
   }
 }
 /* =========================
+   Large / second screen monitors
+   Let the content column breathe wider on big desktops.
+\========================= */
+@media (min-width: 1440px) {
+  .layout {
+    width: min(1100px, calc(100vw - clamp(200px, 15vw, 280px) - 64px));
+    margin: 0 auto 0 clamp(200px, 15vw, 280px);
+  }
+}
+@media (min-width: 1920px) {
+  .layout {
+    width: min(1320px, calc(100vw - clamp(240px, 14vw, 320px) - 80px));
+    margin: 0 auto 0 clamp(240px, 14vw, 320px);
+  }
+  h1 {
+    font-size: clamp(3.4rem, 6.4vw, 7.6rem);
+  }
+}
+/* =========================
    Reduced motion
 \========================= */
 @media (prefers-reduced-motion: reduce) {
@@ -1716,8 +1735,8 @@ h1 {
 .page-shell::after {
   content: "";
   position: fixed;
-  top: 18%;
-  right: 6%;
+  top: 4%;
+  right: 3%;
   z-index: -1;
   width: clamp(220px, 28vw, 360px);
   aspect-ratio: 1;
