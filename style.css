@@ -570,7 +570,12 @@ h3 {
 .company-logo {
   flex-shrink: 0;
   display: block;
+  width: auto;
+  height: 40px;
+  padding: 3px 5px;
+  box-sizing: content-box;
   background: #fff;
+  border: 1px solid #d0d0d0;
   border-radius: 6px;
 }
 .experience-block,
@@ -1098,12 +1103,14 @@ footer {
     border-left: 0;
     border-radius: 6px;
     white-space: nowrap;
+    transition: color 200ms ease, background 250ms ease, padding 250ms var(--ease);
   }
   .sidebar-nav a:hover {
     padding-left: 10px;
   }
   .sidebar-nav a.active {
-    border-bottom-color: var(--accent);
+    border-bottom-color: transparent;
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
   }
   .theme-toggle {
     flex-shrink: 0;
@@ -1677,6 +1684,17 @@ h1 {
   font-weight: 400;
   line-height: 1.4;
   opacity: 0.9;
+}
+
+.home-extras[hidden] {
+  display: none !important;
+}
+
+.home-contrib-plain {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  opacity: 0.88;
 }
 
 @media (max-width: 600px) {

@@ -11,146 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/fonts.css" />
-  <link rel="stylesheet" href="style.css?v=14" />
-
-  <style>
-    /* Homepage-only Building & Contributing block */
-    .home-extras {
-      margin-top: clamp(2rem, 4vw, 3rem);
-      padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
-      border-top: 1px solid var(--border-color, rgba(128, 128, 128, 0.28));
-    }
-
-    /* Explicitly hide homepage extras whenever another panel is active. */
-    .home-extras[hidden] {
-      display: none !important;
-    }
-
-    .home-extras-heading {
-      margin-bottom: 1rem;
-    }
-
-    .home-activity-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.7rem;
-    }
-
-    .home-activity-item {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.25rem;
-      padding: 0.85rem 0.95rem;
-      border: 1px solid var(--border-color, rgba(128, 128, 128, 0.28));
-      border-radius: 10px;
-      background: var(--surface-muted, rgba(128, 128, 128, 0.045));
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 180ms ease, transform 180ms ease;
-    }
-
-    .home-activity-item[href]:hover {
-      transform: translateY(-2px);
-      border-color: currentColor;
-    }
-
-    .home-activity-value {
-      font-size: clamp(1.15rem, 2vw, 1.45rem);
-      line-height: 1.1;
-      font-weight: 600;
-      letter-spacing: -0.035em;
-    }
-
-    .home-activity-label {
-      font-size: 0.76rem;
-      line-height: 1.35;
-      opacity: 0.72;
-    }
-
-    .home-activity-links {
-      font-size: 0.68rem;
-      line-height: 1.35;
-      opacity: 0.76;
-    }
-
-    .home-activity-links a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-color: currentColor;
-      text-underline-offset: 2px;
-    }
-
-    .home-interests {
-      margin-top: 1.4rem;
-    }
-
-    .home-interests-title {
-      margin: 0 0 0.8rem;
-      font-size: 0.82rem;
-      line-height: 1.3;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.78;
-    }
-
-    .home-interest-list {
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .home-interest-row {
-      display: grid;
-      grid-template-columns: 105px minmax(0, 1fr);
-      align-items: start;
-      gap: 0.6rem;
-    }
-
-    .home-interest-label {
-      padding-top: 0.24rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      opacity: 0.82;
-    }
-
-    .home-interest-topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .home-interest-topics span {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.28rem 0.58rem;
-      border: 1px solid var(--border-color, rgba(128, 128, 128, 0.25));
-      border-radius: 999px;
-      font-size: 0.75rem;
-      line-height: 1.35;
-      opacity: 0.88;
-    }
-
-    @media (max-width: 600px) {
-      .home-activity-grid {
-        gap: 0.5rem;
-      }
-
-      .home-activity-item {
-        padding: 0.7rem 0.65rem;
-      }
-
-      .home-activity-label {
-        font-size: 0.68rem;
-      }
-
-      .home-interest-row {
-        grid-template-columns: 1fr;
-        gap: 0.3rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css?v=15" />
 
   <script>
     (function () {
@@ -307,6 +168,11 @@
           </div>
 
           <div class="home-interests">
+            <h3 class="home-interests-title">Open Source Contributions At</h3>
+            <p class="home-contrib-plain">litellm | Langchain-google | OpenHands</p>
+          </div>
+
+          <div class="home-interests">
             <h3 class="home-interests-title">Interests</h3>
             <div class="home-interest-list">
               <div class="home-interest-row">
@@ -333,6 +199,8 @@
               </div>
             </div>
           </div>
+
+
         </section>
       </section>
 
@@ -347,7 +215,6 @@
                 class="company-logo"
                 src="assets/sonata_logo.jpg"
                 alt="Sonata Software logo"
-                style="height:40px;width:auto;padding:3px 5px;box-sizing:content-box;background:#fff;border:1px solid #d0d0d0;border-radius:6px;display:block;flex-shrink:0;"
               />
               <div>
                 <h3>Sonata Software Limited</h3>
@@ -401,10 +268,10 @@
 
         <div class="project-grid">
 
-          <article class="project-card" style="--tint:#e3eef0;">
+          <article class="project-card">
             <div class="project-media">
               <img src="assets/projects/dataScope.png" alt="DataScope interface"
-                loading="lazy" onerror="this.style.display='none'" />
+                loading="lazy" onerror="this.hidden=true" />
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -422,10 +289,10 @@
             </div>
           </article>
 
-          <article class="project-card" style="--tint:#e6ebf5;">
+          <article class="project-card">
             <div class="project-media">
               <img src="assets/projects/memlib.png" alt="memlib-ai overview"
-                loading="lazy" onerror="this.style.display='none'" />
+                loading="lazy" onerror="this.hidden=true" />
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -449,10 +316,10 @@
             </div>
           </article>
 
-          <article class="project-card" style="--tint:#f3ebe0;">
+          <article class="project-card">
             <div class="project-media">
               <img src="assets/projects/tiny-qwen.png" alt="Tiny-Qwen architecture"
-                loading="lazy" onerror="this.style.display='none'" />
+                loading="lazy" onerror="this.hidden=true" />
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -473,10 +340,10 @@
             </div>
           </article>
 
-          <article class="project-card" style="--tint:#e4eee8;">
+          <article class="project-card">
             <div class="project-media">
               <img src="assets/projects/research-planner.png" alt="Research Planner interface"
-                loading="lazy" onerror="this.style.display='none'" />
+                loading="lazy" onerror="this.hidden=true" />
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -524,8 +391,8 @@
                   <p>Natural-language interface for querying MySQL and returning generated SQL with explanations.</p>
                 </div>
                 <div class="other-project-item">
-                  <h4><a href="https://youtu.be/XpRQ9Crsz6Q" target="_blank" rel="noreferrer">FaceApproval</a></h4>
-                  <p>Facial-recognition attendance system using React, FastAPI, OpenCV LBPH, and Google Sheets.</p>
+                  <h4><a href="https://github.com/SitanshuA091/Specdecode-Lab" target="_blank" rel="noreferrer">Specdecode Lab</a></h4>
+                  <p>An experimental implementation and exploration of speculative decoding for faster autoregressive LLM inference.</p>
                 </div>
               </div>
             </div>
