@@ -49,7 +49,7 @@
 }
 html[data-theme="light"] {
   color-scheme: light;
-  --background: #faf7f2;
+  --background: #ededef;
   --card-bg: #ffffff;
   --project-card-bg: #ffffff;
   --surface: rgba(255, 255, 255);
@@ -358,17 +358,6 @@ body::before {
   margin-top: calc(-1 * var(--pad-top));
   margin-bottom: calc(var(--pad-top) - 100vh);
   pointer-events: none;
-  background:
-    radial-gradient(
-      circle 16vmax at 38% 45%,
-      rgba(111, 145, 148, 0.08),
-      transparent 100%
-    ),
-    radial-gradient(
-      circle 14vmax at 62% 55%,
-      rgba(63, 216, 227, 0.035),
-      transparent 100%
-    );
 }
 html[data-theme="light"] body {
   background: var(--background);
@@ -377,6 +366,9 @@ html[data-theme="light"] .page-shell::before {
   display: none;
 }
 html[data-theme="light"] body::before {
+  display: none;
+}
+html[data-theme="light"] .intro-hero::before {
   display: none;
 }
 /* =========================
@@ -393,10 +385,41 @@ html[data-theme="light"] body::before {
 .content-panel.is-active {
   display: block;
 }
+#about,
+#experience {
+  border-bottom: 0;
+}
 .intro {
+  position: relative;
   padding-top: 0;
   padding-bottom: 20px;
   border-bottom: 0;
+}
+.intro-hero {
+  position: relative;
+  isolation: isolate;
+  --intro-image-top-offset: calc(0px - var(--pad-top, 0px));
+  width: 100%;
+}
+.intro-hero::before {
+  content: "";
+  position: absolute;
+  top: var(--intro-image-top-offset);
+  bottom: 0;
+  left: -10px;
+  z-index: -1;
+  width: calc(100% + 20px);
+  background: url("assets/background.png") center / cover no-repeat;
+  opacity: 0.34;
+  -webkit-mask-image:
+    linear-gradient(to right, #000 0%, #000 74%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.8) 58%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 0%, #000 74%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.8) 58%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 .intro + .section {
   padding-top: 12px;
@@ -613,6 +636,9 @@ h3 {
 \========================= */
 .experience-details {
   margin-top: 12px;
+  border-top: 0;
+}
+.experience-details + .experience-details {
   border-top: 1px solid var(--border);
 }
 .experience-details summary {
@@ -644,7 +670,6 @@ h3 {
 }
 .experience-content {
   padding: 4px 0 14px 20px;
-  border-left: 1px solid var(--role-line);
   animation: experience-reveal 250ms ease;
 }
 .experience-content .role-title {
@@ -1429,7 +1454,11 @@ footer {
   .intro {
     min-height: auto;
     justify-content: flex-start;
+    overflow: visible;
     padding: 24px 0 32px;
+  }
+  .intro-hero {
+    --intro-image-top-offset: calc(0px - var(--pad-top, 0px) - 24px);
   }
   .intro-top {
     min-height: 0;
@@ -1518,6 +1547,17 @@ h1 {
   .intro {
     --about-mobile-font-size: 0.9rem;
     padding-bottom: 28px;
+  }
+
+  .intro-hero {
+    --intro-image-top-offset: calc(0px - var(--pad-top, 0px) - 34px);
+  }
+
+  .intro-hero::before {
+    left: -10px;
+    width: calc(100% + 20px);
+    background-position: 58% top;
+    opacity: 0.26;
   }
 
   .intro-copy {
@@ -1749,29 +1789,6 @@ h1 {
 
   .intro .home-activity-value {
     grid-row: span 2;
-  }
-}
-.page-shell::after {
-  content: "";
-  position: fixed;
-  top: 4%;
-  right: 3%;
-  z-index: -1;
-  width: clamp(220px, 28vw, 360px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 233, 234, 0.85) 1px, transparent 1.55px) 0 0 / 7px 7px;
-  opacity: 0.48;
-  transform: rotate(14deg);
-  -webkit-mask-image: radial-gradient(ellipse at 52% 48%, #000 0 48%, transparent 72%);
-  mask-image: radial-gradient(ellipse at 52% 48%, #000 0 48%, transparent 72%);
-  filter: drop-shadow(0 0 28px rgba(174, 207, 209, 0.08));
-  pointer-events: none;
-  display: none;
-}
-@media (min-width: 861px) {
-  .page-shell::after {
-    display: block;
   }
 }
 @media (prefers-reduced-motion: reduce) {
