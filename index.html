@@ -43,7 +43,11 @@
 
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
-      <nav class="sidebar-nav" aria-label="Sections">
+      <button class="sidebar-menu-toggle" id="sidebar-menu-toggle" type="button"
+        aria-label="Open section menu" aria-expanded="false" aria-controls="sidebar-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
@@ -122,23 +126,8 @@
         <div class="intro-copy">
           <div class="section-heading"><h2>About</h2></div>
           <p>
-            Hey, I'm Sitanshu, a Digital Engineer at Sonata Software and a 2023 B.Tech Graduate, born in New Delhi. On the side, I build in AI/ML, exploring agents with core interests in multimodal learning & ML Infra.
+            Hey, I'm Sitanshu, a <strong>Digital Engineer</strong> at <strong>Sonata Software</strong> and a 2023 B.Tech Graduate, born in New Delhi. On the side, I build in AI/ML, exploring agents with core interests in multimodal learning & ML Infra.
           </p>
-        </div>
-
-        <div class="about-skills">
-          <div class="section-heading"><h2>Skills</h2></div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">SQL</span>
-          </div>
         </div>
 
         <!-- This block belongs to the About panel, so it is hidden automatically
@@ -169,34 +158,31 @@
 
           <div class="home-interests">
             <h3 class="home-interests-title">Open Source Contributions At</h3>
-            <p class="home-contrib-plain">litellm | Langchain-google | OpenHands</p>
+            <p class="home-contrib-plain">litellm, Langchain-google, OpenHands</p>
           </div>
 
           <div class="home-interests">
             <h3 class="home-interests-title">Interests</h3>
-            <div class="home-interest-list">
-              <div class="home-interest-row">
-                <span class="home-interest-label">Core ML</span>
-                <div class="home-interest-topics">
-                  <span>Vision models</span>
-                  <span>MoE</span>
-                  <span>Distributed Training</span>
-                </div>
-              </div>
-              <div class="home-interest-row">
-                <span class="home-interest-label">Inference</span>
-                <div class="home-interest-topics">
-                  <span>Speculative decoding</span>
-                  <span>Inference Engines</span>
-                </div>
-              </div>
-              <div class="home-interest-row">
-                <span class="home-interest-label">Applied AI</span>
-                <div class="home-interest-topics">
-                  <span>Agent memory</span>
-                  <span>Benchmarks & Evals</span>
-                </div>
-              </div>
+            <div class="home-interest-topics home-interest-tiles">
+              <span>Vision Models</span>
+              <span>Mixture of Experts</span>
+              <span>Distributed Training</span>
+              <span>Speculative Decoding</span>
+              <span>Agent Memory</span>
+            </div>
+          </div>
+
+          <div class="home-interests home-skills">
+            <h3 class="home-interests-title">Core Skills</h3>
+            <div class="home-interest-topics home-interest-tiles">
+              <span>Python</span>
+              <span>C</span>
+              <span>FastAPI</span>
+              <span>PyTorch</span>
+              <span>LangGraph</span>
+              <span>SQL</span>
+              <span>Docker</span>
+              <span>Postgres</span>
             </div>
           </div>
 
@@ -501,6 +487,8 @@
 
     // Sidebar tab switching — clicking a section shows it instantly, no scrolling needed
     (function () {
+      var sidebar = document.getElementById("sidebar");
+      var menuToggle = document.getElementById("sidebar-menu-toggle");
       var navLinks = Array.prototype.slice.call(document.querySelectorAll(".sidebar-nav a"));
       var panels = Array.prototype.slice.call(document.querySelectorAll(".content-panel"));
       var panelIds = panels.map(function (panel) { return panel.id; });
@@ -525,12 +513,31 @@
         }
       }
 
+      function setMenuOpen(open) {
+        sidebar.classList.toggle("is-open", open);
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        menuToggle.setAttribute("aria-label", open ? "Close section menu" : "Open section menu");
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenuOpen(!sidebar.classList.contains("is-open"));
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!sidebar.contains(event.target)) setMenuOpen(false);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMenuOpen(false);
+      });
+
       navLinks.forEach(function (link) {
         link.addEventListener("click", function (event) {
           event.preventDefault();
           var id = link.getAttribute("href").slice(1);
           if (panelIds.indexOf(id) !== -1) {
             activate(id, true);
+            setMenuOpen(false);
           }
         });
       });
